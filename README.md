@@ -1,5 +1,7 @@
 # Skill check library
 
+**Play it: https://spidy88.github.io/skill-check-library/**
+
 50 skill checks for games, with 254 variations, playable in a browser. Timing bars, parries, lockpicks, fishing, reloads, puzzles and dice: browse them, play them,
 change any setting, compare them side by side and copy the result for Unreal Engine.
 
@@ -27,4 +29,5 @@ After changing the library in Unreal, from the project's `Website` folder:
 2. `node tools/build-data.js` brings new presets, variations and settings to the page.
 3. If the C++ rules or drawing changed, repeat the change in `rules-*.js` or `draw-*.js`. `PORTING.md` says how.
 4. `node test/replay.js` plays every attempt recorded in Unreal and must end with "all ... attempts end the same".
-5. `..\Tools\CopyWebsite.ps1` copies the website to its repository folder. Commit and push there to put it online.
+5. `..\Tools\CopyWebsite.ps1` copies the website to its repository folder. Commit there, then `git push origin main main:gh-pages`.
+   GitHub Pages shows the `gh-pages` branch, which is always the same as `main`.
