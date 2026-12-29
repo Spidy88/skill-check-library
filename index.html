@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skill check library</title>
+<meta name="claude:search" content="A playable library of 50 skill checks for games: timing bars, parries, lockpicks, fishing, reloads, puzzles and dice. Browse them as live moving cards, play each one with keys, mouse, touch or a gamepad, compare variations side by side, change every setting and copy the result for Unreal Engine. Also known as quick time events, QTEs or minigames.">
+<meta name="description" content="A playable library of 50 skill checks for games. Browse them, play each one, change every setting and copy the result for Unreal Engine.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Roboto:wght@400;700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+	<a class="name" href="#" id="home">Skill check library</a>
+	<div class="tools">
+		<label for="look">Look</label>
+		<select id="look"><option>Night</option><option>Parchment</option><option>Neon</option><option>Bare</option></select>
+		<button id="sound" type="button" aria-pressed="true">Sound on</button>
+	</div>
+</header>
+
+<main id="browse">
+	<section class="hero">
+		<div class="words">
+			<h1>50 skill checks to play, change and drop into your game</h1>
+			<p>Everything on this page is running live. Click one to play it, then change any setting and feel the difference.</p>
+			<p class="row"><button class="act" id="heroPlay" type="button">Play this one</button><button id="heroNext" type="button">Show me another</button><button id="heroOpen" type="button">Change its settings</button></p>
+			<p class="how" id="heroHow"></p>
+		</div>
+		<div class="screen"><canvas id="heroCanvas" tabindex="-1" aria-label="A live skill check"></canvas><div class="pads" id="heroPads"></div></div>
+	</section>
+	<section class="find" aria-label="Find a check">
+		<input id="search" type="search" placeholder="Search, for example lock or rhythm" aria-label="Search the checks" autocomplete="off">
+		<div class="chips" id="groups" role="group" aria-label="Kind of check"></div>
+		<div class="chips" id="controls" role="group" aria-label="Played with"></div>
+	</section>
+	<section id="cards" class="cards" aria-label="All checks"></section>
+	<p id="none" hidden>No check matches. <button type="button" id="clear">Show all of them</button></p>
+	<section class="use">
+		<h2>Using them in Unreal</h2>
+		<ol>
+			<li><b>Copy the plugins.</b> <code>SkillChecks</code> holds the rules. <code>SkillChecksUI</code> adds the visuals, input and sound you see here, and is optional.</li>
+			<li><b>Add a Skill Check HUD component</b> to your player controller.</li>
+			<li><b>Call Run Skill Check</b> with a preset, and continue from Passed, Failed or Cancelled.</li>
+		</ol>
+		<p>Tune a check here, then use <b>Copy for Unreal</b> on its page to take your changes with you. This page repeats the Unreal rules step for step, so a check should feel the same in both. In multiplayer, the server confirms a result by replaying the player's inputs.</p>
+	</section>
+</main>
+
+<main id="check" hidden>
+	<nav class="crumbs"><a href="#">All checks</a><span class="row"><a id="prev" href="#">Previous</a><a id="next" href="#">Next</a></span></nav>
+	<div class="titles"><h1 id="title"></h1><p id="instruction"></p></div>
+	<div class="bench">
+		<div class="stage">
+			<div class="screen"><canvas id="stageCanvas" tabindex="-1" aria-label="The skill check"></canvas><div class="pads" id="stagePads"></div></div>
+			<div class="row under"><button class="act" id="play" type="button">Play</button><button id="watch" type="button">Watch it played</button><span class="how" id="how"></span></div>
+			<p class="note" id="luck" hidden>Chance plays a part in this one, so even perfect play can fail.</p>
+			<div class="dial"><label for="difficulty">Difficulty <output id="difficultyOut"></output></label><input id="difficulty" type="range" min="0" max="1" step="0.05"><div class="ends"><span>Easiest</span><span>As designed</span><span>Hardest</span></div></div>
+			<div class="picks"><h2>Variations</h2><div class="chips" id="picks" role="group" aria-label="Variations"></div><p id="pickText"></p></div>
+		</div>
+		<aside class="panel">
+			<div class="row head"><h2>Settings</h2><button id="reset" type="button">Undo my changes</button></div>
+			<div id="settings"></div>
+			<div class="copy">
+				<h3>Take it to Unreal</h3>
+				<div class="row"><button id="copyList" type="button">Copy as a list</button><button id="copyCode" type="button">Copy as C++</button></div>
+				<pre id="code" tabindex="0"></pre>
+			</div>
+		</aside>
+	</div>
+	<section class="side">
+		<div class="row head"><h2>Side by side</h2><div class="chips" role="group" aria-label="Compare"><button type="button" id="byVariation">Variations</button><button type="button" id="byDial">Easy to hard</button></div></div>
+		<p>All of them run together. Click one to play it right here.</p>
+		<div class="cards compare" id="compare"></div>
+	</section>
+</main>
+<p id="status" class="sr" role="status" aria-live="polite"></p>
+
+<script src="js/engine.js"></script>
+<script src="js/data.js"></script>
+<script src="js/chain.js"></script>
+<script src="js/rules-core.js"></script>
+<script src="js/rules-action.js"></script>
+<script src="js/rules-puzzle.js"></script>
+<script src="js/paint.js"></script>
+<script src="js/draw-core.js"></script>
+<script src="js/draw-action.js"></script>
+<script src="js/draw-puzzle.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/play.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
