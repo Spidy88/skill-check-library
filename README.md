@@ -5,6 +5,8 @@ change any setting, compare them side by side and copy the result for Unreal Eng
 
 To run it yourself, open `index.html` by double-clicking it, or put the folder on any web host. There is no build step and no server code.
 
+The Unreal plugins themselves are not in this repository.
+
 | Path | Holds |
 |---|---|
 | `js/engine.js`, `chain.js`, `rules-*.js` | The rules, repeated from the Unreal plugin step for step |
