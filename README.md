@@ -20,8 +20,8 @@ The Unreal plugins themselves are not in this repository.
 ## Where changes are made
 
 This is a copy. The website is worked on inside the Unreal project that holds the plugins, then copied here, so changes made only here are lost at the next copy.
-`tools/build-data.js` and `test/replay.js` need files that Unreal exports, so they run only there. `test/mirror.js` runs anywhere: paste it in the browser console
-and it plays every check through real page events.
+`tools/build-data.js` and `test/replay.js` need files that Unreal exports, so they run only there. The other two run anywhere. `node test/timing.js` checks that
+the same presses end the same at every frame rate. `test/mirror.js` is pasted in the browser console and plays every check through real page events.
 
 After changing the library in Unreal, from the project's `Website` folder:
 
@@ -29,5 +29,6 @@ After changing the library in Unreal, from the project's `Website` folder:
 2. `node tools/build-data.js` brings new presets, variations and settings to the page.
 3. If the C++ rules or drawing changed, repeat the change in `rules-*.js` or `draw-*.js`. `PORTING.md` says how.
 4. `node test/replay.js` plays every attempt recorded in Unreal and must end with "all ... attempts end the same".
-5. `..\Tools\CopyWebsite.ps1` copies the website to its repository folder. Commit there, then `git push origin main main:gh-pages`.
+5. If `js/play.js` changed, `node test/timing.js` must end with "the frame rate changes nothing".
+6. `..\Tools\CopyWebsite.ps1` copies the website to its repository folder. Commit there, then `git push origin main main:gh-pages`.
    GitHub Pages shows the `gh-pages` branch, which is always the same as `main`.

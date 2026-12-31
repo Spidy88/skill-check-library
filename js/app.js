@@ -48,8 +48,8 @@
 		for (const b of list) {
 			const pad = el('button', { type: 'button', className: b ? 'pad' : 'pad wide' }, ['Press', '', '\u2191', '\u2192', '\u2193', '\u2190'][b]);
 			pad.setAttribute('aria-label', ['Press', '', 'Up', 'Right', 'Down', 'Left'][b]);
-			pad.addEventListener('pointerdown', x => { x.preventDefault(); if (SC.active() !== session()) { session().play(); return; } try { pad.setPointerCapture(x.pointerId); } catch (y) { /* already lifted */ } SC.sound.wake(); SC.input.down(b, 'pad' + b); });
-			for (const up of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(up, () => SC.input.up(b, 'pad' + b));
+			pad.addEventListener('pointerdown', x => { x.preventDefault(); if (SC.active() !== session()) { session().play(); return; } try { pad.setPointerCapture(x.pointerId); } catch (y) { /* already lifted */ } SC.sound.wake(); SC.input.down(b, 'pad' + b, x); });
+			for (const up of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(up, x => SC.input.up(b, 'pad' + b, x));
 			pad.addEventListener('contextmenu', x => x.preventDefault());
 			host.append(pad);
 		}
